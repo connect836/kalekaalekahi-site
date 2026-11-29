@@ -1,5 +1,5 @@
-// Applies the first-year yearly discount (code FIRSTYEAR, $50 off the first
-// yearly payment) automatically when someone picks the yearly plan on /join.
+// Applies the yearly discount (code FIRSTYEAR, $50 off every yearly payment,
+// so yearly is $99) automatically when someone picks the yearly plan on /join.
 (function () {
   var busy = false;
   function setVal(el, v) {
@@ -35,5 +35,12 @@
       }, 400);
     }, 500);
   }
-  setInterval(tryApply, 1000);
+  function relabel() {
+    var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    var n;
+    while ((n = w.nextNode())) {
+      if (/\$149(\.00)? per year/.test(n.nodeValue)) n.nodeValue = n.nodeValue.replace(/\$149(\.00)? per year/, 'Billed once a year');
+    }
+  }
+  setInterval(function () { relabel(); tryApply(); }, 500);
 })();
